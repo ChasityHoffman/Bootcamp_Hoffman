@@ -42,8 +42,9 @@ public class Drink extends Product {
 
     @Override
     public String toString() {
-        return flavor + " (" + getSize() + ")"
+        return flavor + " (" + getSize().getPlainLabel() + ")"
                 + " - $" + String.format("%.2f", calculatePrice());
     }
+
 
 }

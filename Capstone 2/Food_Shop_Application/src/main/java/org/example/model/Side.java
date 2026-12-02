@@ -42,8 +42,9 @@ public class Side extends Product {
 
     @Override
     public String toString() {
-        return sideType + " (" + getSize() + ")"
+        return sideType + " (" + getSize().getPlainLabel() + ")"
                 + " - $" + String.format("%.2f", calculatePrice());
     }
+
 
 }

@@ -18,6 +18,7 @@ import org.example.model.DungeonSoup;
 import org.example.model.Ingredient;
 import org.example.model.Order;
 import org.example.services.IngredientFileManager;
+import javafx.util.StringConverter;
 
 import java.util.ArrayList;
 
@@ -78,6 +79,20 @@ public class AddSoupScreen {
 
         sizeBox.getItems().addAll(Size.values());
         sizeBox.setPromptText("Select size");
+
+        sizeBox.setConverter(new StringConverter<Size>() {
+            @Override
+            public String toString(Size size) {
+                if (size == null) return "";
+                double price = new DungeonSoup(size, SoupType.values()[0]).calculatePrice();
+                return size.getBowlLabel() + " - $" + String.format("%.2f", price);
+            }
+
+            @Override
+            public Size fromString(String text) {
+                return null;
+            }
+        });
 
         specialBox.getItems().addAll(
                 "None", "Extra Hot", "Dragon-Fire Spiced", "Toasted Croutons");

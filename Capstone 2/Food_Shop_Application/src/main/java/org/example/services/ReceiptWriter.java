@@ -2,6 +2,7 @@ package org.example.services;
 
 import org.example.model.Order;
 
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.time.LocalDateTime;
@@ -11,41 +12,32 @@ public class ReceiptWriter {
 
     public void saveReceipt(Order order) {
 
-        try {
+        File directory = new File("receipts");
+        directory.mkdirs();
 
-            File directory = new File("receipts");
+        LocalDateTime now = LocalDateTime.now();
 
-            if (!directory.exists()) {
-                directory.mkdir();
-            }
+        // File name format required by the PDF: yyyyMMdd-HHmmss.txt
+        String fileName = now.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".txt";
 
-            DateTimeFormatter formatter =
-                    DateTimeFormatter.ofPattern(
-                            "yyyyMMdd-HHmmss"
-                    );
+        File file = new File(directory, fileName);
 
-            String fileName =
-                    "receipts/" +
-                            LocalDateTime.now()
-                                    .format(formatter)
-                            + ".txt";
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
 
-            FileWriter writer =
-                    new FileWriter(fileName);
-
+            writer.write("SENSHI'S CAULDRON - RECEIPT");
+            writer.newLine();
+            writer.write("Ordered: " + now.format(
+                    DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+            writer.newLine();
+            writer.write("--------------------------------");
+            writer.newLine();
             writer.write(order.toString());
+            writer.newLine();
 
-            writer.close();
-
-            System.out.println(
-                    "Receipt saved."
-            );
+            System.out.println("Receipt saved: " + file.getPath());
 
         } catch (Exception e) {
-
-            System.out.println(
-                    "Error saving receipt."
-            );
+            System.out.println("Error saving receipt: " + e);
         }
     }
 }

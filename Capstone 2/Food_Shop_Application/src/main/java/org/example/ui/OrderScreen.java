@@ -90,26 +90,13 @@ public class OrderScreen {
     }
 
     private void addDrink() {
-        Size size = choose("Add Drink", "Select drink size:", Size.values());
-        if (size == null) return;
-
-        DrinkFlavor flavor = choose("Add Drink", "Select drink flavor:", DrinkFlavor.values());
-        if (flavor == null) return;
-
-        order.addProduct(new Drink(size, flavor));
-        refresh();
+        Navigator.show(new AddDrinkScreen(order).getView());
     }
 
     private void addSide() {
-        Size size = choose("Add Side", "Select side size:", Size.values());
-        if (size == null) return;
-
-        SideType type = choose("Add Side", "Select side:", SideType.values());
-        if (type == null) return;
-
-        order.addProduct(new Side(size, type));
-        refresh();
+        Navigator.show(new AddSideScreen(order).getView());
     }
+
 
     private void checkout() {
         // Rule: an order with 0 soups must contain a drink or a side.
@@ -118,10 +105,9 @@ public class OrderScreen {
             info("Cannot check out", "Add a soup, a drink, or a side first.");
             return;
         }
-        // Placeholder. A later step replaces this with the Checkout screen.
-        System.out.println(order);
-        info("Checkout", "The checkout screen is coming in a later step.");
+        Navigator.show(new CheckoutScreen(order).getView());
     }
+
 
     // Reusable pop-up that lets the user pick one value from a list.
     private <T> T choose(String title, String header, T[] options) {

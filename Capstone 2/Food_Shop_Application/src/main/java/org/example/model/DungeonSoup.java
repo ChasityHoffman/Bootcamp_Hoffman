@@ -94,7 +94,7 @@ public class DungeonSoup extends Product {
         StringBuilder details = new StringBuilder();
 
         details.append(soupType)
-                .append(" (").append(getSize()).append(")")
+                .append(" (").append(getSize().getBowlLabel()).append(")")
                 .append(" - $").append(String.format("%.2f", calculatePrice()));
 
         for (Ingredient ingredient : ingredients) {
