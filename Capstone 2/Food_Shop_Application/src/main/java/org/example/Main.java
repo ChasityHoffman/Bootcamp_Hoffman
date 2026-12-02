@@ -4,6 +4,7 @@ import org.example.enums.IngredientType;
 import org.example.enums.Size;
 import org.example.model.*;
 import org.example.services.ReceiptWriter;
+import org.example.enums.SoupType;
 
 public class Main {
 
@@ -28,7 +29,7 @@ public class Main {
         DungeonSoup soup =
                 new DungeonSoup(
                         Size.ADVENTURER_BOWL,
-                        "Hippogriff Soup"
+                        SoupType.HIPPOGRIFF_SOUP
                 );
 
         soup.addIngredient(meat);

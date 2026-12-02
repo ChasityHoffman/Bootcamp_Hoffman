@@ -1,16 +1,17 @@
 package org.example.model;
 
 import org.example.enums.Size;
+import org.example.enums.SoupType;
 
 import java.util.ArrayList;
 
-public class DungeonSoup extends Product { //Inheritance
+public class DungeonSoup extends Product {
 
-    private String soupType;
+    private SoupType soupType;
     private String specialPreparation;
     private ArrayList<Ingredient> ingredients;
 
-    public DungeonSoup(Size size, String soupType) {
+    public DungeonSoup(Size size, SoupType soupType) {
 
         super(size);
 
@@ -22,11 +23,11 @@ public class DungeonSoup extends Product { //Inheritance
         ingredients.add(ingredient);
     }
 
-    public String getSoupType() {
+    public SoupType getSoupType() {
         return soupType;
     }
 
-    public void setSoupType(String soupType) {
+    public void setSoupType(SoupType soupType) {
         this.soupType = soupType;
     }
 
