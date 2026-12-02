@@ -1,0 +1,61 @@
+.tavern {
+    -fx-background-color: linear-gradient(to bottom, #1a110b, #2b1d14 60%, #3a1d0c);
+}
+
+.title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 56px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d4a63a;
+    -fx-effect: dropshadow(gaussian, #e8681c, 25, 0.4, 0, 0);
+}
+
+.subtitle {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-style: italic;
+    -fx-text-fill: #9fc78a;
+}
+
+.menu-button {
+    -fx-background-color: #2f5d3a;
+    -fx-text-fill: #f3e2b3;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 280px;
+    -fx-pref-height: 50px;
+    -fx-border-color: #d4a63a;
+    -fx-border-width: 2px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: #e8681c;
+    -fx-text-fill: #1a110b;
+}
+
+.exit-button {
+    -fx-background-color: #4a2a18;
+}
+.order-list {
+    -fx-background-color: #2b1d14;
+    -fx-border-color: #d4a63a;
+    -fx-border-width: 2px;
+    -fx-control-inner-background: #2b1d14;
+}
+
+.order-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f3e2b3;
+    -fx-font-size: 18px;
+    -fx-padding: 8px;
+}
+
+.order-total {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d4a63a;
+}
