@@ -65,13 +65,24 @@ public class DungeonSoup extends Product {
 
         for (Ingredient ingredient : ingredients) {
 
+            // Premium toppings (proteins) cost extra.
             if (ingredient.isPremium()) {
                 price += 2.00;
             }
 
+            // Extra portion: premium costs more than regular.
             if (ingredient.isExtra()) {
-                price += 1.00;
+                if (ingredient.isPremium()) {
+                    price += 2.00;
+                } else {
+                    price += 0.50;
+                }
             }
+        }
+
+        // Special preparation surcharge.
+        if (specialPreparation != null && !specialPreparation.equals("None")) {
+            price += 1.00;
         }
 
         return price;
@@ -80,9 +91,24 @@ public class DungeonSoup extends Product {
     @Override
     public String toString() {
 
-        return soupType +
-                " (" + getSize() + ")" +
-                " - $" +
-                String.format("%.2f", calculatePrice());
+        StringBuilder details = new StringBuilder();
+
+        details.append(soupType)
+                .append(" (").append(getSize()).append(")")
+                .append(" - $").append(String.format("%.2f", calculatePrice()));
+
+        for (Ingredient ingredient : ingredients) {
+            details.append("\n     + ").append(ingredient);
+            if (ingredient.isPremium()) {
+                details.append(" [Premium]");
+            }
+        }
+
+        if (specialPreparation != null && !specialPreparation.equals("None")) {
+            details.append("\n     * Special: ").append(specialPreparation);
+        }
+
+        return details.toString();
     }
+
 }
