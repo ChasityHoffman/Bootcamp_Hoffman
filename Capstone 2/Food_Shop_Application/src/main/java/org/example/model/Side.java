@@ -1,23 +1,24 @@
 package org.example.model;
 
+import org.example.enums.SideType;
 import org.example.enums.Size;
 
 public class Side extends Product {
 
-    private String name;
+    private SideType sideType;
 
-    public Side(Size size, String name) {
+    public Side(Size size, SideType sideType) {
 
         super(size);
-        this.name = name;
+        this.sideType = sideType;
     }
 
-    public String getName() {
-        return name;
+    public SideType getSideType() {
+        return sideType;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setSideType(SideType sideType) {
+        this.sideType = sideType;
     }
 
     @Override
@@ -41,6 +42,6 @@ public class Side extends Product {
 
     @Override
     public String toString() {
-        return name;
+        return sideType.toString();
     }
 }
