@@ -71,4 +71,13 @@ public class DungeonSoup extends Product { //Inheritance
 
         return price;
     }
+
+    @Override
+    public String toString() {
+
+        return soupType +
+                " (" + getSize() + ")" +
+                " - $" +
+                String.format("%.2f", calculatePrice());
+    }
 }

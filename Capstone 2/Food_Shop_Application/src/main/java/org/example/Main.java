@@ -1,17 +1,59 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import org.example.enums.IngredientType;
+import org.example.enums.Size;
+import org.example.model.*;
+import org.example.services.ReceiptWriter;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+public class Main {
+
+    public static void main(String[] args) {
+
+        // Create ingredients
+        Ingredient meat =
+                new Ingredient(
+                        "Hippogriff Meat",
+                        IngredientType.PROTEIN,
+                        true
+                );
+
+        Ingredient carrot =
+                new Ingredient(
+                        "Carrot",
+                        IngredientType.VEGETABLE,
+                        false
+                );
+
+        // Create soup
+        DungeonSoup soup =
+                new DungeonSoup(
+                        Size.ADVENTURER_BOWL,
+                        "Hippogriff Soup"
+                );
+
+        soup.addIngredient(meat);
+        soup.addIngredient(carrot);
+
+        // Create drink
+        Drink drink =
+                new Drink(
+                        Size.SMALL_BOWL,
+                        "Mushroom Nectar"
+                );
+
+        // Create order
+        Order order = new Order();
+
+        order.addProduct(soup);
+        order.addProduct(drink);
+
+        // Display order
+        System.out.println(order);
+
+        // Create receipt
+        ReceiptWriter writer =
+                new ReceiptWriter();
+
+        writer.saveReceipt(order);
     }
 }
