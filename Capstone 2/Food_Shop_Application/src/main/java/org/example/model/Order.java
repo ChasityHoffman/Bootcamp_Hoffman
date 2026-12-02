@@ -14,6 +14,10 @@ public class Order {
         products.add(product);
     }
 
+    public void removeProduct(Product product) {
+        products.remove(product);
+    }
+
     public ArrayList<Product> getProducts() {
         return products;
     }
@@ -29,7 +33,7 @@ public class Order {
         return total;
     }
 
-    public boolean hasFoodItem() {
+    public boolean hasSoup() {
 
         for (Product product : products) {
 
@@ -40,4 +44,21 @@ public class Order {
 
         return false;
     }
+
+    @Override
+    public String toString() {
+
+        StringBuilder orderDetails = new StringBuilder();
+
+        for (Product product : products) {
+            orderDetails.append(product)
+                    .append("\n");
+        }
+
+        orderDetails.append("\nTotal: $")
+                .append(String.format("%.2f", calculateTotal()));
+
+        return orderDetails.toString();
+    }
 }
+
