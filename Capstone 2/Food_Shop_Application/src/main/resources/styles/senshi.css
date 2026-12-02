@@ -59,3 +59,22 @@
     -fx-font-weight: bold;
     -fx-text-fill: #d4a63a;
 }
+.section-label {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d4a63a;
+}
+
+.topping-box {
+    -fx-text-fill: #f3e2b3;
+    -fx-font-size: 16px;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}

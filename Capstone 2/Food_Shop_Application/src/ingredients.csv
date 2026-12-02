@@ -1,10 +1,19 @@
 Hippogriff Meat,PROTEIN,true
-Dragon Meat,PROTEIN,true
+Red Dragon Meat,PROTEIN,true
 Basilisk Tail,PROTEIN,true
-Mandrake Root,VEGETABLE,false
-Carrot,VEGETABLE,false
-Potato,VEGETABLE,false
-Dungeon Mushroom,VEGETABLE,false
+Giant Scorpion Meat,PROTEIN,true
+Griffin Breast,PROTEIN,true
+Giant Crab,PROTEIN,true
+Cave Mushrooms,VEGETABLE,false
+Forest Herbs,VEGETABLE,false
+Potatoes,VEGETABLE,false
+Carrots,VEGETABLE,false
+Onions,VEGETABLE,false
+Garlic,VEGETABLE,false
+Leeks,VEGETABLE,false
+Wild Peppers,VEGETABLE,false
+Dungeon Greens,VEGETABLE,false
+Garlic Butter,SEASONING,false
 Fire Pepper,SEASONING,false
-Forest Herbs,SEASONING,false
-Garlic,SEASONING,false
+Elven Herb Mix,SEASONING,false
+Black Pepper,SEASONING,false

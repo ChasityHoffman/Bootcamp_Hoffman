@@ -13,43 +13,38 @@ public class IngredientFileManager {
 
         ArrayList<Ingredient> ingredients = new ArrayList<>();
 
-        try {
-
-            BufferedReader reader =
-                    new BufferedReader(
-                            new FileReader(fileName));
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
 
             String line;
 
             while ((line = reader.readLine()) != null) {
 
+                line = line.trim();
+
+                // Skip blank lines instead of crashing on them.
+                if (line.isEmpty()) {
+                    continue;
+                }
+
                 String[] parts = line.split(",");
 
-                String name = parts[0];
+                try {
+                    String name = parts[0].trim();
+                    IngredientType type = IngredientType.valueOf(parts[1].trim());
+                    boolean premium = Boolean.parseBoolean(parts[2].trim());
 
-                IngredientType type =
-                        IngredientType.valueOf(parts[1]);
+                    // extra is false here. The customer picks "Extra" on the soup screen.
+                    ingredients.add(new Ingredient(name, type, premium, false));
 
-                boolean premium =
-                        Boolean.parseBoolean(parts[2]);
-
-                ingredients.add(
-                        new Ingredient(
-                                name,
-                                type,
-                                premium,
-                                false
-                        )
-                );
+                } catch (Exception e) {
+                    System.out.println("Skipping bad line: " + line
+                            + "  (" + e + ")");
+                }
             }
 
-            reader.close();
-
         } catch (Exception e) {
-
-            System.out.println(
-                    "Error loading ingredients."
-            );
+            System.out.println("Error loading ingredients: " + e);
+            System.out.println("Working folder is: " + System.getProperty("user.dir"));
         }
 
         return ingredients;

@@ -86,8 +86,7 @@ public class OrderScreen {
     }
 
     private void addSoup() {
-        // Placeholder. The next step replaces this with the Add Soup screen.
-        info("Add Soup", "The soup builder is coming in the next step.");
+        Navigator.show(new AddSoupScreen(order).getView());
     }
 
     private void addDrink() {
