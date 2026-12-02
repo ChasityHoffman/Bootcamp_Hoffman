@@ -68,6 +68,10 @@ public class DungeonSoup extends Product {
             if (ingredient.isPremium()) {
                 price += 2.00;
             }
+
+            if (ingredient.isExtra()) {
+                price += 1.00;
+            }
         }
 
         return price;

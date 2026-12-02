@@ -16,13 +16,15 @@ public class Main {
                 new Ingredient(
                         "Hippogriff Meat",
                         IngredientType.PROTEIN,
-                        true
+                        true,
+                        false
                 );
 
         Ingredient carrot =
                 new Ingredient(
                         "Carrot",
                         IngredientType.VEGETABLE,
+                        false,
                         false
                 );
 

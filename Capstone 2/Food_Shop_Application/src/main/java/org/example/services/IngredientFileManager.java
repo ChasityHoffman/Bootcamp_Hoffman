@@ -37,7 +37,8 @@ public class IngredientFileManager {
                         new Ingredient(
                                 name,
                                 type,
-                                premium
+                                premium,
+                                false
                         )
                 );
             }
