@@ -5,6 +5,7 @@ import org.example.enums.Size;
 import org.example.model.*;
 import org.example.services.ReceiptWriter;
 import org.example.enums.SoupType;
+import org.example.enums.DrinkFlavor;
 
 public class Main {
 
@@ -39,7 +40,7 @@ public class Main {
         Drink drink =
                 new Drink(
                         Size.SMALL_BOWL,
-                        "Mushroom Nectar"
+                        DrinkFlavor.MUSHROOM_NECTAR
                 );
 
         // Create order

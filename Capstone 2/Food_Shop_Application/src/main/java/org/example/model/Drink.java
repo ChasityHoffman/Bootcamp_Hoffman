@@ -1,23 +1,24 @@
 package org.example.model;
 
+import org.example.enums.DrinkFlavor;
 import org.example.enums.Size;
 
 public class Drink extends Product {
 
-    private String name;
+    private DrinkFlavor flavor;
 
-    public Drink(Size size, String name) {
+    public Drink(Size size, DrinkFlavor flavor) {
 
         super(size);
-        this.name = name;
+        this.flavor = flavor;
     }
 
-    public String getName() {
-        return name;
+    public DrinkFlavor getFlavor() {
+        return flavor;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFlavor(DrinkFlavor flavor) {
+        this.flavor = flavor;
     }
 
     @Override
@@ -41,6 +42,6 @@ public class Drink extends Product {
 
     @Override
     public String toString() {
-        return name;
+        return flavor.toString();
     }
 }
