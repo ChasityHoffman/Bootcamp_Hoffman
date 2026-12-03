@@ -17,7 +17,7 @@ timestamped receipt file when they check out.
 - **Add Drink Screen**: choose flavor and size.
 - **Add Side Screen**: choose side and size.
 - **Checkout Screen**: shows every item with all of its toppings and the total
-  cost, then saves a receipt to `receipts/yyyyMMdd-HHmmss.txt`.
+  cost, then saves a receipt to `src/main/resources/receipts`.
 - **Order validation**: an order with no soup must include a drink or a side.
 
 ## OOP concepts used
@@ -64,7 +64,7 @@ mvn javafx:run
 4. Choose **4) CHECKOUT** to review the order and its total.
 5. Choose **CONFIRM ORDER** to save the receipt and return home.
 
-The receipt is written under `receipts/` using the date and time of the order,
+The receipt is written under `src/main/resources/receipts` using the date and time of the order,
 for example `20261202-181300.txt`.
 
 ## Class diagram

@@ -10,9 +10,9 @@ import java.time.format.DateTimeFormatter;
 
 public class ReceiptWriter {
 
-    public void saveReceipt(Order order) {
+    public static void saveReceipt(Order order) {
 
-        File directory = new File("receipts");
+        File directory = new File("src/main/resources/receipts");
         directory.mkdirs();
 
         LocalDateTime now = LocalDateTime.now();

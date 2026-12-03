@@ -38,7 +38,7 @@ public class CheckoutScreen {
         Button confirm = new Button("CONFIRM ORDER");
         confirm.getStyleClass().add("menu-button");
         confirm.setOnAction(e -> {
-            new ReceiptWriter().saveReceipt(order);
+            ReceiptWriter.saveReceipt(order);
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText(null);

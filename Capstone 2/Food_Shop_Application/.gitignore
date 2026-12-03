@@ -38,4 +38,4 @@ build/
 ### Mac OS ###
 .DS_Store
 
-receipts/
+src/main/resources/receipts/

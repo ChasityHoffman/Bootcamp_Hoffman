@@ -1,4 +1,0 @@
-org.example.model.DungeonSoup@119d7047
-Mushroom Nectar
-
-Total: $16.98
