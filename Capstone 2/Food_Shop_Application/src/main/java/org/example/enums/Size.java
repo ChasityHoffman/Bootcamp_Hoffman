@@ -14,12 +14,12 @@ public enum Size {
         this.plainLabel = plainLabel;
     }
 
-    // Used for soups: "Small Bowl", "Adventurer Bowl", "Party Cauldron"
+    // Used for soups
     public String getBowlLabel() {
         return bowlLabel;
     }
 
-    // Used for drinks and sides: "Small", "Medium", "Large"
+    // Used for drinks and sides
     public String getPlainLabel() {
         return plainLabel;
     }
