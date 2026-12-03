@@ -17,6 +17,7 @@ import org.example.enums.SoupType;
 import org.example.model.DungeonSoup;
 import org.example.model.Ingredient;
 import org.example.model.Order;
+import org.example.model.SignatureSoup;
 import org.example.services.IngredientFileManager;
 import javafx.util.StringConverter;
 
@@ -26,7 +27,7 @@ public class AddSoupScreen {
 
     private final Order order;
 
-    private final ComboBox<String> soupBox = new ComboBox<>();
+    private final ComboBox<SoupType> soupBox = new ComboBox<>();
     private final ComboBox<Size> sizeBox = new ComboBox<>();
     private final ComboBox<String> specialBox = new ComboBox<>();
 
@@ -75,13 +76,25 @@ public class AddSoupScreen {
 
         // Soup type, size, special option
         // Build the dropdown from the soup names. Signature soups are marked clearly.
-        for (SoupType type : SoupType.values()) {
-            if (type == SoupType.HIPPOGRIFF_SOUP) {
-                soupBox.getItems().add(type + "  ⭐ SIGNATURE");
-            } else {
-                soupBox.getItems().add(type.toString());
+        soupBox.getItems().addAll(SoupType.values());
+
+        // Displays "Hippogriff Soup  ⭐ SIGNATURE" for the signature soup.
+        soupBox.setConverter(new javafx.util.StringConverter<SoupType>() {
+            @Override
+            public String toString(SoupType type) {
+                if (type == null) return "";
+                if (type == SoupType.HIPPOGRIFF_SOUP) {
+                    return type.getDisplayName() + "  ⭐ SIGNATURE";
+                }
+                return type.getDisplayName();
             }
-        }
+
+            @Override
+            public SoupType fromString(String text) {
+                return null;
+            }
+        });
+
 
         soupBox.setPromptText("Select your soup");
 
@@ -175,7 +188,9 @@ public class AddSoupScreen {
 
     private void addSoupToOrder() {
 
-        if (soupBox.getValue() == null || sizeBox.getValue() == null) {
+        SoupType chosen = soupBox.getValue();
+
+        if (chosen == null || sizeBox.getValue() == null) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setHeaderText(null);
             alert.setContentText("Please choose a soup type and a size.");
@@ -184,18 +199,17 @@ public class AddSoupScreen {
         }
 
         DungeonSoup soup;
-        String chosen = soupBox.getValue();
 
-        if (chosen.contains("SIGNATURE")) {
-            // The soup type is the text before the signature marker.
-            SoupType type = SoupType.valueOf(chosen.split("  ")[0]);
+        if (chosen == SoupType.HIPPOGRIFF_SOUP) {
+            // Signature items load a preset topping list, then stay editable.
             SignatureSoup signature = new SignatureSoup(
-                    type.getSignatureName(), sizeBox.getValue(), type);
+                    chosen.getSignatureName(), sizeBox.getValue(), chosen);
             signature.loadSignatureToppings();
             soup = signature;
         } else {
-            soup = new DungeonSoup(sizeBox.getValue(), SoupType.valueOf(chosen));
+            soup = new DungeonSoup(sizeBox.getValue(), chosen);
         }
+
 
 
         for (IngredientRow row : rows) {
