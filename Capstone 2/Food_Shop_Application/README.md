@@ -52,4 +52,25 @@ Always run `Launcher`, not `App`. Running `App` directly can fail with
 "JavaFX runtime components are missing".
 
 **From a terminal**
+mvn javafx:run
 
+
+## How to use
+
+1. On the Home Screen, choose **NEW ORDER**.
+2. On the Order Screen, use the numbered buttons to add soups, drinks and sides.
+3. Each item opens its own customization screen. Choose **ADD TO ORDER** to
+   return to the order screen with the new item listed.
+4. Choose **4) CHECKOUT** to review the order and its total.
+5. Choose **CONFIRM ORDER** to save the receipt and return home.
+
+The receipt is written under `receipts/` using the date and time of the order,
+for example `20261202-181300.txt`.
+
+## Class diagram
+
+The UML class diagram is in `docs/class-diagram.png`.
+
+## Author
+
+Chasity  Hoffman
