@@ -37,7 +37,7 @@ public class AddDrinkScreen {
         sizeBox.getItems().addAll(Size.values());
         sizeBox.setPromptText("Select size");
 
-        // Shows "Small - $2.99" instead of the raw enum name.
+        // Shows "Small - $2.99"
         sizeBox.setConverter(new StringConverter<Size>() {
             @Override
             public String toString(Size size) {

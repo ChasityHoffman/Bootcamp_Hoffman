@@ -99,7 +99,7 @@ public class OrderScreen {
 
 
     private void checkout() {
-        // Rule: an order with 0 soups must contain a drink or a side.
+        // an order with 0 soups must contain a drink or a side.
         // An order with nothing in it fails this rule.
         if (order.getProducts().isEmpty()) {
             info("Cannot check out", "Add a soup, a drink, or a side first.");
@@ -109,7 +109,7 @@ public class OrderScreen {
     }
 
 
-    // Reusable pop-up that lets the user pick one value from a list.
+    // Reusable popup that lets the user pick one value from a list
     private <T> T choose(String title, String header, T[] options) {
         ChoiceDialog<T> dialog = new ChoiceDialog<>(options[0], options);
         dialog.setTitle(title);

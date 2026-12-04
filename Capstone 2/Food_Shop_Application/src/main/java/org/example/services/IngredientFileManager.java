@@ -21,7 +21,7 @@ public class IngredientFileManager {
 
                 line = line.trim();
 
-                // Skip blank lines instead of crashing on them.
+                // Skip blank lines
                 if (line.isEmpty()) {
                     continue;
                 }
@@ -33,7 +33,7 @@ public class IngredientFileManager {
                     IngredientType type = IngredientType.valueOf(parts[1].trim());
                     boolean premium = Boolean.parseBoolean(parts[2].trim());
 
-                    // extra is false here. The customer picks "Extra" on the soup screen.
+                    // extra is false here.
                     ingredients.add(new Ingredient(name, type, premium, false));
 
                 } catch (Exception e) {

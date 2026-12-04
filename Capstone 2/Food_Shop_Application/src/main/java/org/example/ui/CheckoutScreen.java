@@ -28,7 +28,7 @@ public class CheckoutScreen {
         Label verify = new Label("Please check that your order is correct:");
         verify.getStyleClass().add("subtitle");
 
-        // Read-only box showing every item, its toppings, and the total.
+
         TextArea details = new TextArea(order.toString());
         details.setEditable(false);
         details.getStyleClass().add("receipt-area");

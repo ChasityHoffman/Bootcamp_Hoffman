@@ -37,7 +37,7 @@ public class AddSideScreen {
         sizeBox.getItems().addAll(Size.values());
         sizeBox.setPromptText("Select size");
 
-        // Shows "Small - $3.99" instead of the raw enum name.
+
         sizeBox.setConverter(new StringConverter<Size>() {
             @Override
             public String toString(Size size) {

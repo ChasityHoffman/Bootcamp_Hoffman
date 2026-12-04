@@ -31,7 +31,7 @@ public class AddSoupScreen {
     private final ComboBox<Size> sizeBox = new ComboBox<>();
     private final ComboBox<String> specialBox = new ComboBox<>();
 
-    // One row per ingredient: the template, the "pick" box, and the "extra" box.
+    // One row per ingredient.
     private final ArrayList<IngredientRow> rows = new ArrayList<>();
 
     public AddSoupScreen(Order order) {
@@ -75,7 +75,7 @@ public class AddSoupScreen {
         heading.getStyleClass().add("title");
 
         // Soup type, size, special option
-        // Build the dropdown from the soup names. Signature soups are marked clearly.
+
         soupBox.getItems().addAll(SoupType.values());
 
         // Displays "Hippogriff Soup  ⭐ SIGNATURE" for the signature soup.

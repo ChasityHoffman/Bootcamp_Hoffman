@@ -21,7 +21,7 @@ public class SignatureSoup extends DungeonSoup {
     }
 
 
-    //Loads the toppings this signature soup is known for.
+    //Loads the toppings signature soup is known for.
 
     public void loadSignatureToppings() {
 
